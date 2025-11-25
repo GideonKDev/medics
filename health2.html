@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Health Clinic | Professional Online Healthcare</title>
+    
+    <!-- Online Favicon from Icons8 -->
+    <link rel="icon" type="image/png" href="https://img.icons8.com/color/48/000000/medical-heart.png">
+    
+    <!-- Alternative icons for different devices -->
+    <link rel="apple-touch-icon" href="https://img.icons8.com/color/180/000000/medical-heart.png">
+    <link rel="icon" type="image/svg+xml" href="https://img.icons8.com/color/48/000000/medical-heart.png">
+    
+    <!-- Theme color for mobile browsers -->
+    <meta name="theme-color" content="#1a73e8">
+    <meta name="msapplication-TileColor" content="#1a73e8">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Book Appointment Modal -->
+    <div id="appointmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Book an Appointment</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="appointmentForm" action="https://formspree.io/f/mzzqevey" method="POST">
+                    <!-- Hidden fields for Formspree -->
+                    <input type="hidden" name="_subject" value="New Appointment Booking - E-Health Clinic">
+                    
+                    <div class="form-group">
+                        <label for="patientName">Full Name *</label>
+                        <input type="text" id="patientName" name="name" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="patientEmail">Email Address *</label>
+                        <input type="email" id="patientEmail" name="email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="patientPhone">Phone Number *</label>
+                        <input type="tel" id="patientPhone" name="phone" class="form-control" placeholder="Enter your phone number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="serviceType">Select Service *</label>
+                        <select id="serviceType" name="service" class="form-control" required>
+                            <option value="">Choose a service</option>
+                            <option value="general">General Consultation</option>
+                            <option value="maternal">Maternal & Child Health</option>
+                            <option value="family">Family Planning Services</option>
+                            <option value="lab">Lab Test Requests</option>
+                            <option value="dermatology">Dermatology Services</option>
+                            <option value="school">School Health Program</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointmentDate">Preferred Date *</label>
+                        <input type="date" id="appointmentDate" name="date" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointmentTime">Preferred Time *</label>
+                        <select id="appointmentTime" name="time" class="form-control" required>
+                            <option value="">Select a time slot</option>
+                            <option value="09:00">09:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="14:00">02:00 PM</option>
+                            <option value="15:00">03:00 PM</option>
+                            <option value="16:00">04:00 PM</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="additionalNotes">Additional Notes (Optional)</label>
+                        <textarea id="additionalNotes" name="notes" class="form-control" placeholder="Any additional information..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-submit">Book Appointment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-stethoscope"></i>
+                <h1>E-Health Clinic</h1>
+            </div>
+            <div class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#doctor">Our Doctor</a></li>
+                <li><a href="#hours">Working Hours</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" class="btn book-appointment-btn">Book Appointment</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>Professional Healthcare From The Comfort of Your Home</h1>
+                <p>E-Health Clinic provides comprehensive medical services through secure online consultations with licensed healthcare professionals.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn">Book Appointment</a>
+                    <a href="#services" class="btn btn-secondary">Our Services</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://media.istockphoto.com/id/1667819272/photo/smile-black-woman-or-doctor-consulting-a-patient-in-meeting-in-hospital-for-healthcare.jpg?s=612x612&w=0&k=20&c=AJ0-b5blkkVsaVLM-aGn1CeGSxaKgdJaeWlxog-smYM=" alt="Doctor consulting with patient online">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container about-container">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" alt="Medical team at E-Health Clinic">
+            </div>
+            <div class="about-content">
+                <h2>About E-Health Clinic</h2>
+                <p>E-Health Clinic was founded with a vision to make quality healthcare accessible to everyone, regardless of location or mobility constraints. Our team of board-certified physicians and healthcare professionals are dedicated to providing personalized care through secure digital platforms.</p>
+                
+                <div class="mission-vision">
+                    <div class="mission">
+                        <i class="fas fa-bullseye"></i>
+                        <h3>Our Mission</h3>
+                        <p>To provide accessible, high-quality healthcare through innovative digital solutions that prioritize patient convenience, privacy, and positive health outcomes.</p>
+                    </div>
+                    <div class="vision">
+                        <i class="fas fa-eye"></i>
+                        <h3>Our Vision</h3>
+                        <p>To become the leading provider of telehealth services, transforming how healthcare is delivered and experienced by patients worldwide.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>General Consultation</h3>
+                    <p>Comprehensive medical consultations for common health concerns, chronic condition management, and preventive care.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h3>Maternal & Child Health</h3>
+                    <p>Specialized care for expecting mothers, newborns, and children including growth monitoring and vaccination guidance.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Family Planning Services</h3>
+                    <p>Confidential counseling and medical services for reproductive health and family planning needs.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <h3>Lab Test Requests</h3>
+                    <p>Convenient online lab test requests with electronic results and physician interpretation.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-allergies"></i>
+                    </div>
+                    <h3>Dermatology Services</h3>
+                    <p>Specialized skin care consultations, including image-based assessments for various dermatological conditions.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <h3>School Health Program</h3>
+                    <p>Comprehensive health services for educational institutions including health screenings and wellness education.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Know Our Doctor Section -->
+    <section id="doctor" class="doctor">
+        <div class="container">
+            <h2>Meet Our Doctor</h2>
+            <div class="doctor-profile">
+                <div class="doctor-image">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Dr. James Mwangi - Senior Medical Doctor">
+                    <div class="doctor-badge">
+                        <i class="fas fa-award"></i>
+                        <span>15+ Years Experience</span>
+                    </div>
+                </div>
+                <div class="doctor-details">
+                    <h3>Dr. Kiplangat Ngeno</h3>
+                    <p class="doctor-title">Senior Medical Doctor & Founder</p>
+                    <div class="doctor-qualifications">
+                        <div class="qualification">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>
+                                <strong>MBChB, MMed</strong>
+                                <span>University of Nairobi</span>
+                            </div>
+                        </div>
+                        <div class="qualification">
+                            <i class="fas fa-certificate"></i>
+                            <div>
+                                <strong>Board Certified</strong>
+                                <span>Kenya Medical Practitioners Board</span>
+                            </div>
+                        </div>
+                        <div class="qualification">
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <strong>Specialization</strong>
+                                <span>Family Medicine & Telehealth</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="doctor-bio">
+                        Dr. Kiplangat Ngeno is a highly experienced medical professional with over 15 years of clinical practice. 
+                        He founded E-Health Clinic with a vision to make quality healthcare accessible to everyone through 
+                        innovative telehealth solutions. Dr. Ngeno is passionate about preventive care and believes in 
+                        building long-term relationships with his patients.
+                    </p>
+                    <div class="doctor-stats">
+                        <div class="stat">
+                            <strong>5,000+</strong>
+                            <span>Patients Treated</span>
+                        </div>
+                        <div class="stat">
+                            <strong>98%</strong>
+                            <span>Patient Satisfaction</span>
+                        </div>
+                        <div class="stat">
+                            <strong>24/7</strong>
+                            <span>Availability</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Working Hours Section -->
+    <section id="hours" class="working-hours">
+        <div class="container">
+            <h2>Our Working Hours</h2>
+            <div class="hours-container">
+                <div class="hours-content">
+                    <div class="hours-card">
+                        <div class="hours-header">
+                            <i class="fas fa-clock"></i>
+                            <h3>Clinic Schedule</h3>
+                        </div>
+                        <div class="hours-list">
+                            <div class="hour-item">
+                                <span class="day">Monday - Friday</span>
+                                <span class="time">8:00 AM - 8:00 PM</span>
+                            </div>
+                            <div class="hour-item">
+                                <span class="day">Saturday</span>
+                                <span class="time">9:00 AM - 6:00 PM</span>
+                            </div>
+                            <div class="hour-item">
+                                <span class="day">Sunday</span>
+                                <span class="time">10:00 AM - 4:00 PM</span>
+                            </div>
+                            <div class="hour-item highlight">
+                                <span class="day">Public Holidays</span>
+                                <span class="time">10:00 AM - 2:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="emergency-info">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div>
+                                <strong>Emergency Services Available 24/7</strong>
+                                <span>Call: +254725 410 025</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="features-card">
+                        <h3>Why Choose E-Health Clinic?</h3>
+                        <div class="features-list">
+                            <div class="feature">
+                                <i class="fas fa-calendar-check"></i>
+                                <div>
+                                    <strong>Flexible Appointments</strong>
+                                    <span>Book online anytime</span>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-home"></i>
+                                <div>
+                                    <strong>Virtual Consultations</strong>
+                                    <span>From the comfort of your home</span>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-user-md"></i>
+                                <div>
+                                    <strong>Expert Doctors</strong>
+                                    <span>Experienced medical professionals</span>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-shield-alt"></i>
+                                <div>
+                                    <strong>Secure & Private</strong>
+                                    <span>Your health data is protected</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container contact-container">
+            <div class="contact-info">
+                <h2>Contact Us</h2>
+                <p>Get in touch with our healthcare team. We're here to answer your questions and provide the care you need.</p>
+                
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+254725 410 025</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h3>WhatsApp</h3>
+                            <p>+254725 410 025</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>ehealthclinic@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Location</h3>
+                            <p>Kericho- Kenya</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fas fa-map-marker-alt"></i></a>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h2>Send Us a Message</h2>
+                <form id="contactForm" action="https://formspree.io/f/mzzqevey" method="POST">
+                    <!-- Hidden fields for better email formatting -->
+                    <input type="hidden" name="_subject" value="New Contact Message - E-Health Clinic">
+                    
+                    <div class="form-group">
+                        <label for="contactName">Full Name *</label>
+                        <input type="text" id="contactName" name="name" class="form-control" placeholder="Your Name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contactEmail">Email Address *</label>
+                        <input type="email" id="contactEmail" name="email" class="form-control" placeholder="Your Email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contactPhone">Phone Number</label>
+                        <input type="tel" id="contactPhone" name="phone" class="form-control" placeholder="Your Phone Number">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contactSubject">Subject</label>
+                        <input type="text" id="contactSubject" name="subject" class="form-control" placeholder="Message Subject">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contactMessage">Message *</label>
+                        <textarea id="contactMessage" name="message" class="form-control" placeholder="Your Message" rows="5" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-column">
+                <h3>E-Health Clinic</h3>
+                <p>Providing accessible, high-quality healthcare through secure online consultations with licensed professionals.</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#doctor">Our Doctor</a></li>
+                    <li><a href="#hours">Working Hours</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#" class="book-appointment-btn">Book Appointment</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="openServiceModal('general')">General Consultation</a></li>
+                    <li><a href="#" onclick="openServiceModal('maternal')">Maternal & Child Health</a></li>
+                    <li><a href="#" onclick="openServiceModal('family')">Family Planning</a></li>
+                    <li><a href="#" onclick="openServiceModal('lab')">Lab Test Requests</a></li>
+                    <li><a href="#" onclick="openServiceModal('dermatology')">Dermatology Services</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-phone"></i> +254725 410 025</li>
+                    <li><i class="fas fa-envelope"></i> ehealthclinic@gmail.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Kericho, Kenya</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <div class="container">
+                <p>&copy; 2025 E-Health Clinic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Service Details Modal -->
+    <div id="serviceModal" class="service-modal">
+        <div class="service-modal-content">
+            <div class="service-modal-header">
+                <h2 id="serviceModalTitle">Service Details</h2>
+                <span class="service-close">&times;</span>
+            </div>
+            <div class="service-modal-body">
+                <div id="serviceModalContent">
+                    <!-- Dynamic content will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./debugged.js"></script>
+</body>
+</html>
