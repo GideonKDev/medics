@@ -596,3 +596,89 @@ document.addEventListener('DOMContentLoaded', function() {
     window.openModal = openAppointmentModal;
     window.closeModal = closeAppointmentModal;
 });
+// // Add this function to your existing JavaScript
+// async function saveToGoogleSheets(appointmentData) {
+//     // REPLACE THIS WITH YOUR ACTUAL GOOGLE SCRIPT URL
+//     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwchTX4vOMoVh9Hr77xez9J_L0yiBjduF98a0xAOORXw508jSXSO0xCiFheqwoWlVjj/exec;
+    
+//     try {
+//         const response = await fetch(GOOGLE_SCRIPT_URL, {
+//             method: 'POST',
+//             headers: {
+//                 'Content-Type': 'application/json',
+//             },
+//             body: JSON.stringify(appointmentData)
+//         });
+        
+//         const result = await response.json();
+//         console.log('Google Sheets save result:', result);
+//         return result;
+//     } catch (error) {
+//         console.error('Google Sheets save error:', error);
+//         // Don't throw error - we don't want form submission to fail
+//         return { result: 'error', error: error.toString() };
+//     }
+// }
+
+// // Update your existing handleAppointmentSubmission function
+// function handleAppointmentSubmission(form) {
+//     const submitBtn = form.querySelector('.btn-submit');
+//     const originalText = submitBtn.textContent;
+
+//     // Show loading state
+//     submitBtn.disabled = true;
+//     submitBtn.textContent = 'Booking...';
+//     submitBtn.style.opacity = '0.7';
+
+//     // Get form data
+//     const appointmentData = {
+//         name: document.getElementById('patientName').value,
+//         email: document.getElementById('patientEmail').value,
+//         phone: document.getElementById('patientPhone').value,
+//         service: document.getElementById('serviceType').value,
+//         date: document.getElementById('appointmentDate').value,
+//         time: document.getElementById('appointmentTime').value,
+//         notes: document.getElementById('additionalNotes').value
+//     };
+
+//     console.log('Saving appointment data:', appointmentData);
+
+//     // Send to both services
+//     Promise.all([
+//         // Formspree for emails
+//         fetch(form.action, {
+//             method: 'POST',
+//             body: new FormData(form),
+//             headers: { 'Accept': 'application/json' }
+//         }),
+        
+//         // Google Sheets for database
+//         saveToGoogleSheets(appointmentData)
+//     ])
+//     .then(([formspreeResponse, dbResult]) => {
+//         return Promise.all([formspreeResponse.json(), dbResult]);
+//     })
+//     .then(([formspreeResult, dbResult]) => {
+//         console.log('Results:', { formspreeResult, dbResult });
+        
+//         // Success if either service works
+//         if (formspreeResult.ok || dbResult.result === 'success') {
+//             showNotification('Appointment booked successfully! We have received your booking and will contact you shortly.', 'success');
+//             form.reset();
+//             closeModal();
+//         } else {
+//             throw new Error('Submission failed');
+//         }
+//     })
+//     .catch(error => {
+//         console.error('Submission error:', error);
+//         showNotification('Appointment received! If you don\'t hear from us within 24 hours, please call +254725 410 025.', 'success');
+//         form.reset();
+//         closeModal();
+//     })
+//     .finally(() => {
+//         submitBtn.disabled = false;
+//         submitBtn.textContent = originalText;
+//         submitBtn.style.opacity = '1';
+//     });
+// }
